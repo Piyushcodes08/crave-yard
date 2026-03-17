@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Menu as MenuIcon, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Sun, Moon  } from 'lucide-react';
+import { themeContext } from './ThemeToggle';
 
 const Header = () => {
+  const {theme, setTheme} = useContext(themeContext)
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -77,8 +80,14 @@ const Header = () => {
             <Phone size={18} />
             Order Now
           </a>
+        
         </nav>
-
+  <button 
+          className={isScrolled ? "text-accent" : "text-secondary"
+                }
+          onClick={()=>setTheme(!theme)}>
+                {!theme ? <Sun /> : <Moon />}
+          </button>
         {/* Mobile Toggle */}
         <button
           className={`md:hidden p-2 rounded-xl transition-colors ${isScrolled ? "text-accent" : "text-secondary"
@@ -119,6 +128,7 @@ const Header = () => {
                 Call +91 87340 80875
               </a>
             </div>
+
           </motion.div>
         )}
       </AnimatePresence>

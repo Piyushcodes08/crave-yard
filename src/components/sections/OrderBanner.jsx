@@ -1,15 +1,18 @@
-import React from 'react';
+import { themeContext } from '../layout/ThemeToggle';
+import { useContext } from 'react';
 import { motion } from 'framer-motion';
 
 const OrderBanner = () => {
+  const {theme} = useContext(themeContext)
+
   return (
-    <section className="py-20 relative overflow-hidden">
+    <section className={`py-20 relative overflow-hidden ${theme? 'bg-secondary':'bg-accent'}`}>
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-primary rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl shadow-primary/30"
+          className={` rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl  ${theme? 'bg-primary shadow-primary/30':'bg-gray-900'}`}
         >
           {/* Decorative shapes */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>

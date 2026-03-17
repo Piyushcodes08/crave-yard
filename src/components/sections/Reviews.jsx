@@ -1,4 +1,5 @@
-import React from 'react';
+ import { useContext } from 'react';
+import { themeContext } from '../layout/ThemeToggle';
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
@@ -24,15 +25,16 @@ const reviews = [
 ];
 
 const Reviews = () => {
+  const {theme} = useContext(themeContext)
   return (
-    <section className="py-24 bg-white">
+    <section className={`py-24  ${theme? 'bg-white':'bg-gray-900'}`}>
       <div className="container mx-auto px-6 text-center">
-        <h2 className="text-4xl md:text-5xl text-accent mb-4 uppercase">Customer Reviews</h2>
+        <h2 className={`text-4xl md:text-5xl  mb-4 uppercase ${theme?'text-accent':'text-secondary'}`}>Customer Reviews</h2>
         <div className="flex items-center justify-center gap-1 mb-12">
           {[1, 2, 3, 4, 5].map((s) => (
             <Star key={s} size={28} className="text-highlight fill-highlight" />
           ))}
-          <span className="ml-4 font-bold text-2xl">4.8/5 on Google</span>
+          <span className={`ml-4 font-bold text-2xl ${theme?'text-accent':'text-secondary'}`}>4.8/5 on Google</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

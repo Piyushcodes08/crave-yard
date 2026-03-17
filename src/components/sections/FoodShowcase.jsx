@@ -1,7 +1,10 @@
-import React from 'react';
+import { useContext } from 'react';
+import { themeContext } from '../layout/ThemeToggle';
 import { motion } from 'framer-motion';
 
 const FoodShowcase = () => {
+ const {theme} = useContext(themeContext)
+
   const showcaseItems = [
     {
       id: 1,
@@ -37,7 +40,8 @@ const FoodShowcase = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-white overflow-hidden">
+    <section className={`py-16 md:py-24  overflow-hidden
+    ${theme ? 'bg-secondary': 'bg-gray-900'}`}>
       <div className="container mx-auto px-6">
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-16">
@@ -55,7 +59,7 @@ const FoodShowcase = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading font-black text-gray-900 mb-2"
+            className={`text-4xl md:text-5xl font-heading font-black  mb-2 ${theme?'text-gray-900':'text-white'}`}
           >
             Looks <span className="text-primary">Bussin'</span> fr fr
           </motion.h2>
@@ -95,7 +99,7 @@ const FoodShowcase = () => {
                 </div>
               </div>
 
-              <h3 className="mt-6 font-bold text-gray-800 text-xs md:text-sm uppercase tracking-widest text-center group-hover:text-primary transition-colors duration-300">
+              <h3 className={`mt-6 font-bold  text-xs md:text-sm uppercase tracking-widest text-center group-hover:text-primary transition-colors duration-300 ${theme? 'text-gray-800':'text-white'}`}>
                 {item.name}
               </h3>
             </motion.div>

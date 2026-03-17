@@ -1,8 +1,11 @@
-import React from 'react';
+import { themeContext } from '../layout/ThemeToggle';
 import { motion } from 'framer-motion';
 import { Flame, Star, Zap } from 'lucide-react';
+import { useContext } from 'react';
 
 const Features = () => {
+  
+   const {theme} = useContext(themeContext)
   const features = [
     {
       icon: <Flame className="text-secondary" size={32} />,
@@ -25,7 +28,7 @@ const Features = () => {
   ];
 
   return (
-    <section className="py-20 bg-secondary">
+    <section className={`py-20  ${theme? 'bg-secondary' : 'bg-gray-900'}`}>
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {features.map((feature, index) => (

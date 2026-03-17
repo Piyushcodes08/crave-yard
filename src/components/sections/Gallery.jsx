@@ -1,4 +1,6 @@
-import React from 'react';
+
+ import { useContext } from 'react';
+import { themeContext } from '../layout/ThemeToggle';
 import { motion } from 'framer-motion';
 
 const images = [
@@ -13,8 +15,10 @@ const images = [
 ];
 
 const Gallery = () => {
+
+   const {theme} = useContext(themeContext)
   return (
-    <section id="gallery" className="py-24 bg-white">
+    <section id="gallery" className={`py-24 ${theme?'bg-secondary':'bg-gray-900'}`}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <motion.div
@@ -24,7 +28,7 @@ const Gallery = () => {
           >
             Visual Feast
           </motion.div>
-          <h2 className="text-4xl md:text-5xl text-accent mb-4">FOOD GALLERY</h2>
+          <h2 className={`text-4xl md:text-5xl  mb-4 ${theme ? 'text-accent':'text-secondary'}`}>FOOD GALLERY</h2>
           <div className="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
         </div>
 

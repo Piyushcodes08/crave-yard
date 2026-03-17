@@ -1,4 +1,4 @@
-import React from 'react';
+import { themeContext } from './components/layout/ThemeToggle'
 import Header from './components/layout/Header';
 import Hero from './components/sections/Hero';
 import FoodShowcase from './components/sections/FoodShowcase';
@@ -9,23 +9,30 @@ import OrderBanner from './components/sections/OrderBanner';
 import Location from './components/sections/Location';
 import Reviews from './components/sections/Reviews';
 import Footer from './components/layout/Footer';
+import { useState } from 'react';
+
 
 function App() {
+
+  const [theme, setTheme] = useState(true)
+
   return (
-    <div className="min-h-screen font-poppins selection:bg-primary/30 selection:text-primary">
+     <themeContext.Provider value={{theme, setTheme}}>
+    <div className="min-h-screen font-poppins"> 
       <Header />
       <main>
-        <Hero />
-        <FoodShowcase />
-        <Features />
-        <Gallery />
-        <Menu />
-        <OrderBanner />
-        <Reviews />
-        <Location />
+          <Hero />
+          <FoodShowcase />
+          <Features />
+          <Gallery />
+          <Menu />
+          <OrderBanner />
+          <Reviews />
+          <Location />
       </main>
       <Footer />
     </div>
+      </themeContext.Provider>
   );
 }
 
