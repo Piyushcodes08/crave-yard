@@ -77,86 +77,35 @@ const menuData = [
 const MenuItem = ({ item, idx }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: idx * 0.06 }}
-      className="group"
+      transition={{ duration: 0.3, delay: idx * 0.04 }}
+      className="group py-5 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors duration-300 px-4 -mx-4 rounded-xl"
     >
-      <div className="relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl transition-all duration-500 hover:border-primary/30 hover:bg-white/[0.07] hover:shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-        <div className="flex flex-col md:flex-row h-full">
-          {/* Image */}
-          <div className="relative md:w-[38%] min-h-[240px] md:min-h-full overflow-hidden">
-            <img
-              src={item.image}
-              alt={item.name}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/10 md:via-transparent md:to-transparent" />
-
-            <div className="absolute top-4 left-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 backdrop-blur-md">
-                <Sparkles size={14} className="text-primary" />
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-white/90 uppercase">
-                  Signature Taste
-                </span>
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between items-baseline gap-4">
+          <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-primary transition-colors duration-300">
+            {item.name}
+          </h3>
+          <div className="h-[1px] flex-grow border-b border-dashed border-white/10 group-hover:border-primary/20 transition-colors" />
+          {item.prices ? (
+            <div className="flex gap-4 text-right">
+              <div className="flex flex-col">
+                <span className="text-[9px] uppercase tracking-widest text-white/40 mb-1">Steam</span>
+                <span className="text-lg font-bold text-primary">₹{item.prices.steam}</span>
+              </div>
+              <div className="flex flex-col border-l border-white/10 pl-4">
+                <span className="text-[9px] uppercase tracking-widest text-white/40 mb-1">Fried</span>
+                <span className="text-lg font-bold text-primary">₹{item.prices.fried}</span>
               </div>
             </div>
-          </div>
-
-          {/* Content */}
-          <div className="flex flex-1 flex-col justify-between p-6 md:p-7 lg:p-8">
-            <div>
-              <div className="mb-4 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-2xl md:text-[1.7rem] font-bold text-white leading-tight tracking-tight">
-                    {item.name}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm md:text-base text-white/60 leading-relaxed">
-                    Freshly prepared with bold flavors, premium ingredients, and
-                    our signature crave-worthy finish.
-                  </p>
-                </div>
-
-                <div className="hidden md:flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary group-hover:text-black">
-                  <ArrowUpRight size={18} />
-                </div>
-              </div>
-
-              {item.prices ? (
-                <div className="grid grid-cols-2 gap-3 mt-6">
-                  <div className="rounded-[1.4rem] border border-primary/20 bg-primary/[0.08] px-4 py-4">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-primary/80 mb-2">
-                      Steam
-                    </span>
-                    <span className="text-2xl font-bold text-white">₹{item.prices.steam}</span>
-                  </div>
-                  <div className="rounded-[1.4rem] border border-primary/20 bg-primary/[0.08] px-4 py-4">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-primary/80 mb-2">
-                      Fried
-                    </span>
-                    <span className="text-2xl font-bold text-white">₹{item.prices.fried}</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-6 inline-flex items-center rounded-[1.2rem] border border-primary/20 bg-primary/[0.08] px-5 py-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary/80 mr-3">
-                    Price
-                  </span>
-                  <span className="text-2xl font-bold text-white">₹{item.price}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button className="rounded-full bg-primary px-6 py-3 text-sm md:text-base font-bold text-black transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_30px_rgba(255,153,0,0.25)] active:scale-95">
-                Order Now
-              </button>
-              <button className="rounded-full border border-white/12 bg-white/[0.04] px-6 py-3 text-sm md:text-base font-semibold text-white/85 transition-all duration-300 hover:bg-white/[0.08]">
-                View Details
-              </button>
-            </div>
-          </div>
+          ) : (
+            <span className="text-xl font-bold text-primary whitespace-nowrap">₹{item.price}</span>
+          )}
         </div>
+        <p className="max-w-xl text-sm md:text-base text-white/50 leading-relaxed font-light">
+          Freshly prepared with bold flavors and our signature crave-worthy finish.
+        </p>
       </div>
     </motion.div>
   );
@@ -166,11 +115,10 @@ const MenuGrid = ({ items, activeTab }) => {
   return (
     <motion.div
       key={activeTab}
-      initial={{ opacity: 0, y: 26 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -26 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className="grid grid-cols-1 xl:grid-cols-2 gap-6 lg:gap-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2"
     >
       {items.map((item, idx) => (
         <MenuItem key={item.name} item={item} idx={idx} />
